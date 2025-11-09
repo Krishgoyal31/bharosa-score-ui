@@ -1,0 +1,539 @@
+/*
+    @file css/global.css
+    @description Defines global CSS variables, resets, base styles, and typography for the Bharosa Score application.
+*/
+
+/* CSS Variables for Color Palette */
+:root {
+    --color-primary: #3B82F6; /* Brighter, more vibrant blue */
+    --color-secondary: #10B981; /* Fresh, modern green */
+    --color-background: #F8FAFC; /* Very light blue-grey, soft background */
+    --color-accent: #F59E0B; /* Warm, inviting orange for highlights */
+    --color-text-dark: #1F2937; /* Dark charcoal for main text */
+    --color-text-light: #6B7280; /* Medium grey for secondary text */
+    --color-white: #ffffff;
+    --color-success: #10B981; /* Vibrant green for success */
+    --color-danger: #EF4444; /* Clear red for danger */
+    --color-info: #60A5FA; /* Light blue for info */
+    --color-subtle-grey: #e9eef2; /* A new subtle grey for backgrounds/borders */
+    --color-dark-footer-bg: #1A202C; /* Darker, sophisticated blue-grey for footer */
+    --color-dark-footer-text: #E2E8F0; /* Off-white for footer text */
+
+    /* Font Families */
+    --font-primary: 'Poppins', sans-serif;
+    --font-body: 'Poppins', sans-serif; /* Consistent font */
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px; /* Slightly reduced for compactness */
+    --spacing-lg: 20px;
+    --spacing-xl: 28px;
+    --spacing-xxl: 40px;
+    --spacing-xxxl: 60px;
+
+    /* Border Radius */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+    --border-radius-xxl: 24px; /* Larger radius for some elements */
+    --border-radius-circle: 50%;
+
+    /* Box Shadows */
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 10px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06); /* More pronounced */
+    --shadow-lg: 0 10px 20px -5px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.08); /* Stronger */
+    --shadow-xl: 0 20px 30px -8px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.08); /* Very strong */
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Even stronger, for floating elements */
+
+
+    /* Transitions */
+    --transition-fast: 0.2s ease-out; /* Slightly snappier */
+    --transition-normal: 0.3s ease-out;
+    --transition-slow: 0.5s ease-out;
+}
+
+/* Base Reset & Body Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base font size */
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background: linear-gradient(135deg, var(--color-background) 0%, #edf2f7 100%); /* Subtle gradient background */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Text Selection Styling */
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--color-text-dark); /* Use darker text for headings */
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 { font-size: 2.8em; line-height: 1.2; } /* ~45px */
+h2 { font-size: 2.2em; line-height: 1.3; } /* ~35px */
+h3 { font-size: 1.8em; line-height: 1.4; } /* ~29px */
+h4 { font-size: 1.3em; line-height: 1.5; } /* ~21px */
+
+p {
+    margin-bottom: var(--spacing-md);
+    font-size: 1em; /* Base paragraph font size */
+    color: var(--color-text-light);
+}
+
+a {
+    color: var(--color-primary); /* Use primary for links */
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-secondary);
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utility Classes */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-small { font-size: 0.875em; } /* ~14px */
+.text-bold { font-weight: 600; color: var(--color-primary); } /* Highlight important text */
+.text-danger { color: var(--color-danger); } /* For amount display */
+.text-success { color: var(--color-success); } /* For amount display */
+.w-full { width: 100%; } /* Added utility for full width */
+
+
+.mt-xs { margin-top: var(--spacing-xs); }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mt-xl { margin-top: var(--spacing-xl); }
+.mt-xxl { margin-top: var(--spacing-xxl); }
+.mt-xxxl { margin-top: var(--spacing-xxxl); }
+
+
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+.mb-xxl { margin-bottom: var(--spacing-xxl); }
+.mb-xxxl { margin-bottom: var(--spacing-xxxl); }
+
+
+.pt-xs { padding-top: var(--spacing-xs); }
+.pt-sm { padding-top: var(--spacing-sm); }
+.pt-md { padding-top: var(--spacing-md); }
+.pt-lg { padding-top: var(--spacing-lg); }
+.pt-xl { padding-top: var(--spacing-xl); }
+
+.pb-xs { padding-bottom: var(--spacing-xs); }
+.pb-sm { padding-bottom: var(--spacing-sm); }
+.pb-md { padding-bottom: var(--spacing-md); }
+.pb-lg { padding-bottom: var(--spacing-lg); }
+.pb-xl { padding-bottom: var(--spacing-xl); }
+
+.px-md { padding-left: var(--spacing-md); padding-right: var(--spacing-md); }
+.py-md { padding-top: var(--spacing-md); padding-bottom: var(--spacing-md); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); } /* Added p-xl for increased padding */
+
+/* Main Content Area Styling */
+.main-content {
+    min-height: calc(100vh - 60px); /* Adjust for fixed header height, now smaller */
+    flex-grow: 1; /* Allow main to take available vertical space */
+    width: 100%;
+    overflow-y: auto; /* Enable scrolling within main content if needed */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    background: linear-gradient(135deg, var(--color-background) 0%, #eef5fb 100%); /* Subtle gradient background */
+}
+
+/* Base style for all dynamic views */
+.view {
+    width: 100%;
+    max-width: 1000px; /* Wider max-width for overall content within main */
+    padding: var(--spacing-xxl) var(--spacing-lg); /* Default padding for sections within main */
+    flex-grow: 1; /* Allow views to fill available height */
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    opacity: 0;
+    transform: translateY(20px);
+    display: none; /* Hidden by default by JS */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.view.active {
+    opacity: 1;
+    transform: translateY(0);
+    display: flex; /* Display as flex when active */
+    flex-direction: column; /* Default for most views */
+    align-items: center; /* Center content within the view */
+}
+
+.landing-page.active {
+    justify-content: flex-start; /* Keep hero section at top of landing view */
+    max-width: 100%; /* Override parent .view max-width for landing-page specific sections */
+    padding: 0; /* Remove padding from landing-page itself, sections provide it */
+}
+
+
+.hero-section {
+    width: 100%;
+    max-width: 100%; /* Allow hero to span full width */
+    min-height: 70vh; /* Make hero section prominent */
+    padding: var(--spacing-xxl) var(--spacing-lg);
+    text-align: center;
+    background: linear-gradient(to bottom right, #E0F2FE, #BFDBFE); /* Lighter, cooler gradient for hero */
+    box-shadow: var(--shadow-xl); /* Stronger shadow for hero section */
+    border-bottom-left-radius: var(--border-radius-xxl); /* Larger radius */
+    border-bottom-right-radius: var(--border-radius-xxl); /* Larger radius */
+    margin-bottom: var(--spacing-xxxl); /* Increased space before next section */
+    position: relative;
+    overflow: hidden; /* For pseudo-elements */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* This is key for vertical centering of its content */
+    flex-shrink: 0; /* Prevent hero from shrinking too much if other content is tall */
+    border-bottom: 5px solid var(--color-primary); /* Stronger bottom border accent */
+    perspective: 1000px; /* For 3D transforms */
+}
+
+/* Decorative background elements for hero section */
+.hero-section::before,
+.hero-section::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(var(--color-primary), 0.08); /* Light translucent shapes, slightly more opaque */
+    border-radius: 50%;
+    filter: blur(60px); /* Increased blur */
+    z-index: 0;
+}
+.hero-section::before {
+    width: 350px; /* Larger */
+    height: 350px;
+    top: -80px; /* Slightly higher */
+    left: -80px; /* Slightly more to the left */
+    animation: float1 10s infinite ease-in-out;
+}
+.hero-section::after {
+    width: 250px; /* Larger */
+    height: 250px;
+    bottom: -80px; /* Slightly lower */
+    right: -80px; /* Slightly more to the right */
+    background-color: rgba(var(--color-secondary), 0.08); /* Another accent color for variety */
+    animation: float2 12s infinite ease-in-out;
+}
+
+
+.hero-section .logo-container {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+    z-index: 1; /* Keep content above decorative elements */
+}
+
+.hero-section .logo {
+    width: 120px; /* Larger logo for landing page */
+    height: auto;
+    margin-bottom: var(--spacing-md);
+    animation: bounceIn 1s ease-out forwards; /* Subtle animation */
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15)); /* Stronger shadow */
+}
+
+.hero-section h1 { /* H1 moved back into hero-section */
+    font-size: 3.5em; /* Larger title */
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 1.5px; /* Slightly more spaced */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05); /* Subtle text shadow */
+}
+
+.hero-section .tagline {
+    font-size: 1.6em; /* Larger tagline */
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-md);
+    max-width: 600px; /* Wider tagline */
+    text-align: center;
+    font-weight: 500;
+}
+
+.hero-section .sub-tagline {
+    font-size: 1.2em; /* Larger sub-tagline */
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xxl);
+    max-width: 500px;
+    text-align: center;
+}
+
+.landing-cta-group {
+    z-index: 1;
+}
+
+/* Image styling */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+    60% { opacity: 1; transform: scale(1.05) translateY(-5px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes float1 {
+    0% { transform: translate(0, 0) scale(1) rotateX(0deg); }
+    50% { transform: translate(25px, 35px) scale(1.1) rotateX(5deg); }
+    100% { transform: translate(0, 0) scale(1) rotateX(0deg); }
+}
+
+@keyframes float2 {
+    0% { transform: translate(0, 0) scale(1) rotateY(0deg); }
+    50% { transform: translate(-30px, -20px) scale(0.9) rotateY(-5deg); }
+    100% { transform: translate(0, 0) scale(1) rotateY(0deg); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+/* Footer styling - Redesigned for a cool, sleek, and compact look */
+.main-footer {
+    background: linear-gradient(100deg, var(--color-dark-footer-bg) 0%, #2D3748 100%); /* Sophisticated dark gradient */
+    color: var(--color-dark-footer-text);
+    padding: var(--spacing-md) var(--spacing-sm); /* Small padding for compactness on mobile */
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3); /* Upward shadow for lift effect */
+    margin-top: auto;
+    flex-shrink: 0;
+    border-top: 3px solid var(--color-secondary); /* Accent border on top */
+    border-top-left-radius: var(--border-radius-xl); /* Rounded top corners */
+    border-top-right-radius: var(--border-radius-xl);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.2px;
+}
+
+.main-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 80%, rgba(var(--color-primary), 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 20%, rgba(var(--color-secondary), 0.1) 0%, transparent 40%); /* Subtle glowing circles */
+    background-size: 300px 300px;
+    opacity: 0.8; /* Slight glow effect */
+    z-index: 0;
+}
+
+.main-footer .footer-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm); /* Keep spacing tight */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-footer .footer-logo {
+    width: 38px; /* Slightly larger logo for presence */
+    height: auto;
+    filter: brightness(0) invert(1) opacity(0.9); /* White logo */
+    margin-bottom: var(--spacing-xs);
+    transition: transform var(--transition-normal) ease-out;
+}
+.main-footer .footer-logo:hover {
+    transform: rotate(10deg) scale(1.1); /* More dynamic hover */
+}
+
+.main-footer .footer-tagline {
+    font-size: 1.0em; /* Good readable size */
+    font-weight: 600;
+    color: var(--color-white);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 5px rgba(255,255,255,0.1);
+}
+
+.main-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md); /* Moderate gap between links */
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.main-footer .footer-link {
+    color: var(--color-dark-footer-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-fast), transform var(--transition-fast);
+    padding: var(--spacing-xs) var(--spacing-sm); /* Padding for better click area */
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9em; /* Readable link text */
+    white-space: nowrap; /* Prevent links from breaking */
+}
+
+.main-footer .footer-link:hover {
+    color: var(--color-accent); /* Accent color on hover */
+    text-decoration: none;
+    transform: translateY(-2px);
+    background-color: rgba(var(--color-accent), 0.1);
+}
+
+.main-footer .footer-social-icons {
+    display: flex;
+    gap: var(--spacing-md); /* Moderate gap for icons */
+    margin-top: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.main-footer .social-icon {
+    color: var(--color-dark-footer-text);
+    font-size: 1.4em; /* Good icon size */
+    transition: color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8em;
+    height: 1.8em;
+    border-radius: var(--border-radius-circle);
+    background-color: rgba(var(--color-white), 0.08); /* Frosted background */
+    box-shadow: var(--shadow-sm);
+}
+.main-footer .social-icon .svg-icon {
+    width: 1.1em;
+    height: 1.1em;
+    fill: currentColor;
+}
+
+.main-footer .social-icon:hover {
+    color: var(--color-primary); /* Primary color on hover */
+    transform: translateY(-3px) scale(1.1); /* More pronounced lift */
+    background-color: rgba(var(--color-primary), 0.15);
+}
+
+.main-footer .footer-copy {
+    margin: 0;
+    color: var(--color-dark-footer-text);
+    font-size: 0.8em; /* Readable copyright text */
+    font-weight: 400;
+    margin-top: var(--spacing-sm);
+    opacity: 0.8;
+}
+
+.main-footer .footer-madeby {
+    margin: 0;
+    font-size: 0.7em; /* Smaller "made by" text */
+    color: #A0AEC0;
+    font-weight: 400;
+    margin-top: var(--spacing-xs);
+    opacity: 0.7;
+}
+
+/* Desktop & Tablet adjustments */
+@media (min-width: 768px) {
+    .main-footer {
+        padding: var(--spacing-lg) var(--spacing-xl); /* More padding on desktop for a less cramped feel */
+    }
+
+    .main-footer .footer-content {
+        flex-direction: row; /* Horizontal layout on desktop */
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /* Allow wrapping if content is too wide, but try to keep on one line */
+        gap: var(--spacing-lg); /* More space between main groups */
+    }
+
+    .main-footer .footer-logo {
+        width: 45px;
+        margin-right: var(--spacing-md);
+        margin-bottom: 0; /* No bottom margin in row layout */
+        order: 0; /* Control order for aesthetic flow */
+    }
+
+    .main-footer .footer-tagline {
+        font-size: 1.1em;
+        margin-bottom: 0;
+        flex-grow: 1; /* Allows tagline to take available space */
+        text-align: left;
+        order: 1;
+    }
+
+    .main-footer .footer-links {
+        flex-grow: 0;
+        flex-direction: row;
+        gap: var(--spacing-xl); /* Larger gap for links on desktop */
+        margin-top: 0;
+        margin-bottom: 0;
+        order: 2;
+    }
+
+    .main-footer .footer-link {
+        font-size: 0.95em; /* Slightly larger link text for desktop */
+    }
+
+    .main-footer .footer-social-icons {
+        flex-grow: 0;
+        justify-content: flex-end;
+        gap: var(--spacing-md);
+        margin-top: 0;
+        margin-bottom: 0;
+        order: 3;
+    }
+
+    .main-footer .social-icon {
+        font-size: 1.5em; /* Larger icons for desktop */
+    }
+
+    .main-footer .footer-copy,
+    .main-footer .footer-madeby {
+        flex-basis: 100%; /* Take full width for copyright and madeby */
+        text-align: center;
+        margin-top: var(--spacing-md); /* Space from elements above */
+        order: 4; /* Place them at the bottom */
+    }
+    .main-footer .footer-madeby {
+        margin-top: var(--spacing-xs);
+    }
+}

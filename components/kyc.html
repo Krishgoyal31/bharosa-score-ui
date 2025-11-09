@@ -1,0 +1,28 @@
+<div class="card form-card d-flex flex-column align-center p-xl">
+    <h2 class="mb-lg">Complete Your KYC</h2>
+    <p class="text-center mb-md">Help us build your financial identity.</p>
+    <form id="kycForm" class="d-flex flex-column gap-md w-full">
+        <div class="input-group w-full">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="As per official documents" required>
+        </div>
+        <div class="input-group w-full">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" required>
+        </div>
+        <div class="input-group w-full">
+            <label for="address">Residential Address</label>
+            <textarea id="address" rows="3" placeholder="Full address including Pincode" required></textarea>
+        </div>
+        <div class="input-group w-full">
+            <label for="photoUpload">Upload Photo (Optional)</label>
+            <input type="file" id="photoUpload" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full-width mt-md">Submit KYC</button>
+    </form>
+    <div id="kycConfirmation" class="text-center mt-lg" style="display: none;">
+        <h3>KYC Submitted Successfully!</h3>
+        <p>Thank you for providing your details.</p>
+        <button id="continueToDataLinkBtn" class="btn btn-primary mt-md">Continue to Data Link</button>
+    </div>
+</div>

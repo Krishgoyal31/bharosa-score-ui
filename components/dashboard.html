@@ -1,0 +1,53 @@
+<section class="card score-display-card d-flex flex-column align-center p-xl">
+    <h2 class="mb-lg">Your Bharosa Score</h2>
+    <div class="score-circle-container mt-md mb-md">
+        <div class="score-circle">
+            <div class="score-circle-progress" id="scoreProgressBar"></div>
+            <span class="score-value" id="bharosaScoreValue">--</span>
+        </div>
+    </div>
+    <p class="score-message text-center">Your financial trust at a glance.</p>
+</section>
+
+<section class="card score-drivers-card mt-lg p-xl">
+    <h3 class="mb-lg">Score Drivers</h3>
+    <div id="scoreDriversList" class="drivers-list d-flex flex-column gap-sm">
+        <!-- Score drivers will be injected here by JS -->
+        <div class="driver-item positive d-flex align-center">
+            <span class="driver-icon">✅</span>
+            <p class="driver-text">Consistent repayment history</p>
+        </div>
+        <div class="driver-item negative d-flex align-center">
+            <span class="driver-icon">❌</span>
+            <p class="driver-text">Recent credit inquiries</p>
+        </div>
+        <div class="driver-item positive d-flex align-center">
+            <span class="driver-icon">✅</span>
+            <p class="driver-text">Long-term banking relationship</p>
+        </div>
+    </div>
+</section>
+
+<section class="card product-cta-card mt-lg p-xl">
+    <h3 class="mb-lg">Explore Products</h3>
+    <div class="d-flex flex-column gap-md">
+        <button id="nanoLoanBtn" class="btn btn-primary btn-full-width">Apply for Nano-Loan</button>
+        <button id="saveTheChangeBtn" class="btn btn-secondary btn-full-width">Save-the-Change Plan</button>
+    </div>
+</section>
+<!-- This chatbot section is now dynamically loaded and controlled via JS in dashboard.js -->
+<!-- It will appear as a floating element, so no need for it within the main content flow -->
+<!--
+<section class="card chatbot-card mt-lg p-xl">
+    <h3 class="mb-lg">Bharosa AI Assistant</h3>
+    <div id="chatbotMessages" class="chatbot-messages d-flex flex-column gap-sm">
+        <div class="chat-message ai-message">
+            <p>Hello! I'm your Bharosa AI Assistant. How can I help you improve your score today?</p>
+        </div>
+    </div>
+    <div class="chatbot-input-group d-flex gap-sm mt-md">
+        <input type="text" id="chatbotInput" placeholder="Ask me about your score or finances..." class="flex-grow-1">
+        <button id="chatbotSendBtn" class="btn btn-primary btn-small">Send</button>
+    </div>
+</section>
+-->

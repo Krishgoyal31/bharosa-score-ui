@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Bharosa Score</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <!-- Header is now defined in index.html and dynamically managed -->
+    <!-- Removed redundant header content from help.html -->
+    <main class="container d-flex flex-column align-center p-md">
+        <section class="card consent-card">
+            <h2>Your Consents</h2>
+            <p class="text-center">Manage your data sharing preferences.</p>
+            <div id="consentList" class="consent-list d-flex flex-column gap-sm mt-md">
+                <!-- Consents will be injected here by JS -->
+                <div class="consent-item d-flex justify-between align-center">
+                    <span>Data Sharing for Score Calculation</span>
+                    <button class="btn btn-danger btn-small" data-consent-id="1">Revoke</button>
+                </div>
+                <div class="consent-item d-flex justify-between align-center">
+                    <span>Marketing Communications</span>
+                    <button class="btn btn-danger btn-small" data-consent-id="2">Revoke</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card faq-card mt-md">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list d-flex flex-column gap-sm mt-md">
+                <div class="faq-item">
+                    <h3 class="faq-question">What is Bharosa Score?</h3>
+                    <p class="faq-answer">Your Bharosa Score is a digital financial identity score (0-100) that helps financial institutions understand your creditworthiness.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">How is my score calculated?</h3>
+                    <p class="faq-answer">It's calculated based on your transaction history, repayment patterns, and other financial behaviors.</p>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Is my data safe?</h3>
+                    <p class="faq-answer">Yes, we use industry-standard encryption and security measures. We only use your data to compute your score and for products you apply for.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card contact-card mt-md">
+            <h2>Contact Support</h2>
+            <p class="text-center">Can't find what you're looking for?</p>
+            <div class="d-flex flex-column gap-md mt-md">
+                <a href="mailto:support@bharosascore.com" class="btn btn-primary btn-full-width">Email Support</a>
+                <a href="tel:+9118001234567" class="btn btn-secondary btn-full-width">Call Support</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Script imports are handled by index.html now -->
+    <!-- initHelpPage is called via the SPA router -->
+</body>
+</html>

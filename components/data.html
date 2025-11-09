@@ -1,0 +1,19 @@
+<div class="card data-linking-card d-flex flex-column align-center p-xl">
+    <h2 class="mb-lg">Link Your Financial Data</h2>
+    <p class="text-center mb-md">Upload your transaction history to generate your Bharosa Score.</p>
+    <p class="text-small text-center mt-sm mb-lg">We only use your data to compute your Bharosa Score. It's safe and private.</p>
+
+    <form id="dataLinkForm" class="d-flex flex-column gap-md w-full mt-md">
+        <div class="input-group file-upload-group w-full">
+            <label for="transactionCsv">Upload Transaction CSV</label>
+            <input type="file" id="transactionCsv" accept=".csv" required>
+            <span class="file-name" id="fileName">No file chosen</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full-width mt-md">Upload Data</button>
+    </form>
+    <div id="uploadConfirmation" class="text-center mt-lg" style="display: none;">
+        <h3>Data Uploaded!</h3>
+        <p>We are now computing your Bharosa Score.</p>
+        <button id="goToDashboardBtn" class="btn btn-primary mt-md">Go to Dashboard</button>
+    </div>
+</div>

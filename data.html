@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Linking - Bharosa Score</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <!-- Header is now defined in index.html and dynamically managed -->
+    <!-- Removed redundant header content from data.html -->
+    <main class="container d-flex flex-column align-center p-md">
+        <div class="card data-linking-card">
+            <h2>Link Your Financial Data</h2>
+            <p class="text-center">Upload your transaction history to generate your Bharosa Score.</p>
+            <p class="text-small text-center mt-sm">We only use your data to compute your Bharosa Score. It's safe and private.</p>
+
+            <form id="dataLinkForm" class="d-flex flex-column gap-md mt-lg">
+                <div class="input-group file-upload-group">
+                    <label for="transactionCsv">Upload Transaction CSV</label>
+                    <input type="file" id="transactionCsv" accept=".csv" required>
+                    <span class="file-name" id="fileName">No file chosen</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width mt-md">Upload Data</button>
+            </form>
+            <div id="uploadConfirmation" class="text-center" style="display: none;">
+                <h3>Data Uploaded!</h3>
+                <p>We are now computing your Bharosa Score.</p>
+                <button id="goToDashboardBtn" class="btn btn-primary mt-md">Go to Dashboard</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script imports are handled by index.html now -->
+    <!-- initDataLinkingPage is called via the SPA router -->
+</body>
+</html>

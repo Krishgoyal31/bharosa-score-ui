@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Bharosa Score</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <!-- Header is now defined in index.html and dynamically managed -->
+    <!-- Removed redundant header content from dashboard.html -->
+    <main class="container d-flex flex-column align-center p-md">
+        <section class="card score-display-card d-flex flex-column align-center">
+            <h2>Your Bharosa Score</h2>
+            <div class="score-circle-container mt-md mb-md">
+                <div class="score-circle">
+                    <div class="score-circle-progress" id="scoreProgressBar"></div>
+                    <span class="score-value" id="bharosaScoreValue">--</span>
+                </div>
+            </div>
+            <p class="score-message text-center">Your financial trust at a glance.</p>
+        </section>
+
+        <section class="card score-drivers-card mt-md">
+            <h3>Score Drivers</h3>
+            <div id="scoreDriversList" class="drivers-list d-flex flex-column gap-sm">
+                <!-- Score drivers will be injected here by JS -->
+                <div class="driver-item positive d-flex align-center">
+                    <span class="driver-icon">✅</span>
+                    <p class="driver-text">Consistent repayment history</p>
+                </div>
+                <div class="driver-item negative d-flex align-center">
+                    <span class="driver-icon">❌</span>
+                    <p class="driver-text">Recent credit inquiries</p>
+                </div>
+                <div class="driver-item positive d-flex align-center">
+                    <span class="driver-icon">✅</span>
+                    <p class="driver-text">Long-term banking relationship</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card product-cta-card mt-md">
+            <h3>Explore Products</h3>
+            <div class="d-flex flex-column gap-md">
+                <button id="nanoLoanBtn" class="btn btn-secondary btn-full-width">Apply for Nano-Loan</button>
+                <button id="saveTheChangeBtn" class="btn btn-secondary btn-full-width">Save-the-Change Plan</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Chatbot Icon -->
+    <button id="chatbotToggleBtn" class="chatbot-toggle-btn">
+        <i class="material-icons">chat</i>
+    </button>
+
+    <!-- Floating Chatbot Container -->
+    <div id="chatbotContainer" class="chatbot-container" style="display: none;">
+        <div class="chatbot-header">
+            <h3>Bharosa AI Assistant</h3>
+            <button class="close-chatbot-btn" id="closeChatbotBtn"><i class="material-icons">close</i></button>
+        </div>
+        <div id="chatbotMessages" class="chatbot-messages d-flex flex-column gap-sm">
+            <!-- Chat messages will be injected here -->
+            <div class="chat-message ai-message">
+                <p>Hello! I'm your Bharosa AI Assistant. How can I help you improve your score today?</p>
+            </div>
+        </div>
+        <div class="chatbot-input-group d-flex gap-sm">
+            <input type="text" id="chatbotInput" placeholder="Ask me about your score or finances..." class="flex-grow-1">
+            <button id="chatbotSendBtn" class="btn btn-primary btn-small">Send</button>
+        </div>
+    </div>
+
+    <!-- Script imports are handled by index.html now -->
+    <!-- initDashboard is called via the SPA router -->
+</body>
+</html>

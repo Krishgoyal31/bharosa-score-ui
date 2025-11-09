@@ -1,0 +1,22 @@
+<div class="card auth-card d-flex flex-column align-center p-xl">
+    <h2 class="mb-lg">Signup & OTP</h2>
+    
+    <div id="phone-input-section" class="d-flex flex-column align-center w-full gap-md">
+        <p class="text-center mb-md">Enter your phone number to get started.</p>
+        <div class="input-group w-full">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="e.g., +91 9876543210" required>
+        </div>
+        <button id="sendOtpBtn" class="btn btn-primary btn-full-width mt-sm">Send OTP</button>
+    </div>
+
+    <div id="otp-input-section" class="d-flex flex-column align-center w-full gap-md" style="display: none;">
+        <p class="text-center mb-md">Enter the 4-digit OTP sent to <span id="displayed-phone" class="text-bold"></span>.</p>
+        <div class="input-group w-full">
+            <label for="otp">OTP</label>
+            <input type="text" id="otp" pattern="\d{4}" maxlength="4" placeholder="••••" required>
+        </div>
+        <button id="verifyOtpBtn" class="btn btn-primary btn-full-width mt-sm">Verify OTP</button>
+        <button id="resendOtpBtn" class="btn btn-secondary btn-full-width mt-sm">Resend OTP</button>
+    </div>
+</div>

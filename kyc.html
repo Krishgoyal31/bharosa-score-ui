@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC - Bharosa Score</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <!-- Header is now defined in index.html and dynamically managed -->
+    <!-- Removed redundant header content from kyc.html -->
+    <main class="container d-flex flex-column align-center p-md">
+        <div class="card form-card">
+            <h2>Complete Your KYC</h2>
+            <p class="text-center">Help us build your financial identity.</p>
+            <form id="kycForm" class="d-flex flex-column gap-md">
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="As per official documents" required>
+                </div>
+                <div class="input-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="input-group">
+                    <label for="address">Residential Address</label>
+                    <textarea id="address" rows="3" placeholder="Full address including Pincode" required></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="photoUpload">Upload Photo (Optional)</label>
+                    <input type="file" id="photoUpload" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width mt-md">Submit KYC</button>
+            </form>
+            <div id="kycConfirmation" class="text-center" style="display: none;">
+                <h3>KYC Submitted Successfully!</h3>
+                <p>Thank you for providing your details.</p>
+                <button id="continueToDataLinkBtn" class="btn btn-primary mt-md">Continue to Data Link</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script imports are handled by index.html now -->
+    <!-- initKycPage is called via the SPA router -->
+</body>
+</html>

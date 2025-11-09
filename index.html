@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width, initial-scale=1.0">
+    <title>Bharosa Score - Your Digital Financial Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- Material Icons for a professional look -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Chart.js for interactive graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+</head>
+<body>
+    <div id="toast-container"></div>
+    <header class="header">
+        <a href="#dashboard" class="header-logo-link">
+            <img src="img/bharosa-logo.svg" alt="Bharosa Score Logo" class="header-logo-img">
+            <span class="header-logo-text">Bharosa Score</span>
+        </a>
+        <!-- Centered title for landing page, managed by JS to show/hide -->
+        <h1 id="landing-header-title" class="header-centered-title">Bharosa Score</h1>
+        <div id="header-right-slot" class="header-right-slot">
+            <!-- This slot will dynamically contain navbar, subtitle, or act as a spacer -->
+        </div>
+    </header>
+
+    <main class="main-content d-flex flex-column align-center">
+        <!-- LANDING VIEW -->
+        <section id="landing-view" class="view landing-page d-flex flex-column align-center justify-center fade-in active">
+            <div class="hero-section">
+                <div class="logo-container">
+                    <img src="img/bharosa-logo.svg" alt="Bharosa Score Logo" class="logo">
+                    <h1>Bharosa Score</h1> <!-- App title for hero section -->
+                </div>
+                <p class="tagline">Your digital financial identity — simplified.</p>
+                <p class="sub-tagline">Unlock better financial opportunities with your trusted score.</p>
+                <div class="landing-cta-group d-flex gap-md mt-xxl">
+                    <button id="checkScoreBtn" class="btn btn-primary btn-large">Check Your Bharosa Score</button>
+                    <!-- Changed to use SPA router, but still links to an internal section for smooth scroll -->
+                    <a href="#features-section" class="btn btn-outline-secondary btn-large">Learn More</a>
+                </div>
+            </div>
+
+            <section id="features-section" class="landing-features-section container p-lg">
+                <h2 class="text-center mb-xl">Why Bharosa Score?</h2>
+                <div class="feature-grid d-flex flex-wrap justify-center gap-lg">
+                    <div class="feature-item card">
+                        <span class="feature-icon"><i class="material-icons">insights</i></span>
+                        <h3>Personalized Insights</h3>
+                        <p>Understand what drives your score and how to improve it with actionable feedback.</p>
+                    </div>
+                    <div class="feature-item card">
+                        <span class="feature-icon"><i class="material-icons">security</i></span>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is protected with bank-grade encryption, ensuring privacy and peace of mind.</p>
+                    </div>
+                    <div class="feature-item card">
+                        <span class="feature-icon"><i class="material-icons">trending_up</i></span>
+                        <h3>Access Opportunities</h3>
+                        <p>Gain access to tailored financial products and services with your improved Bharosa Score.</p>
+                    </div>
+                    <div class="feature-item card">
+                        <span class="feature-icon"><i class="material-icons">lightbulb_outline</i></span>
+                        <h3>Smart Financial Tips</h3>
+                        <p>Receive intelligent recommendations to manage your finances better and boost your score.</p>
+                    </div>
+                    <div class="feature-item card">
+                        <span class="feature-icon"><i class="material-icons">credit_score</i></span>
+                        <h3>Effortless Credit Building</h3>
+                        <p>Our tools help you build and maintain a strong financial reputation effortlessly.</p>
+                    </div>
+                    <div class="feature-item card">
+                        <span class="feature-icon"><i class="material-icons">account_balance_wallet</i></span>
+                        <h3>Holistic Financial View</h3>
+                        <p>Integrate your financial data for a complete and comprehensive overview of your identity.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- SIGNUP VIEW (Content loaded via JS from components/signup.html) -->
+        <section id="signup-view" class="view container d-flex flex-column align-center justify-center p-md" style="display: none;">
+        </section>
+
+        <!-- KYC VIEW (Content loaded via JS from components/kyc.html) -->
+        <section id="kyc-view" class="view container d-flex flex-column align-center p-md" style="display: none;">
+        </section>
+
+        <!-- DATA LINKING VIEW (Content loaded via JS from components/data.html) -->
+        <section id="data-view" class="view container d-flex flex-column align-center p-md" style="display: none;">
+        </section>
+
+        <!-- DASHBOARD VIEW (Content loaded via JS from components/dashboard.html) -->
+        <section id="dashboard-view" class="view container d-flex flex-column align-center p-md" style="display: none;">
+        </section>
+
+        <!-- PRODUCT VIEW (Content loaded via JS from components/product.html) -->
+        <section id="product-view" class="view container d-flex flex-column align-center p-md" style="display: none;">
+        </section>
+
+        <!-- HISTORY VIEW (Content loaded via JS from components/history.html) -->
+        <section id="history-view" class="view container d-flex flex-column align-center p-md" style="display: none;">
+        </section>
+
+        <!-- HELP VIEW (Content loaded via JS from components/help.html) -->
+        <section id="help-view" class="view container d-flex flex-column align-center p-md" style="display: none;">
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <img src="img/bharosa-logo.svg" alt="Bharosa Score Logo" class="footer-logo">
+            <p class="footer-tagline">Your trusted partner in financial identity.</p>
+            <div class="footer-links">
+                <a href="#help" class="footer-link">Help & Support</a>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+            </div>
+            <div class="footer-social-icons">
+                <a href="#" class="social-icon"><i class="material-icons">public</i></a> <!-- Website/Globe -->
+                <a href="#" class="social-icon"><i class="material-icons">mail_outline</i></a> <!-- Email -->
+                <a href="#" class="social-icon"><img src="img/linkedin-icon.svg" alt="LinkedIn" class="svg-icon"></a>
+                <a href="#" class="social-icon"><img src="img/twitter-icon.svg" alt="Twitter" class="svg-icon"></a>
+            </div>
+            <p class="footer-copy">&copy; 2025 Bharosa Score. All rights reserved.</p>
+            <p class="footer-madeby">Made with ❤️ by Krish 🔧</p>
+        </div>
+    </footer>
+
+
+    <!-- Floating Chatbot Icon -->
+    <button id="chatbotToggleBtn" class="chatbot-toggle-btn" style="display: none;">
+        <i class="material-icons">chat</i>
+    </button>
+
+    <!-- Floating Chatbot Container -->
+    <div id="chatbotContainer" class="chatbot-container" style="display: none;">
+        <div class="chatbot-header">
+            <h3>Bharosa AI Assistant</h3>
+            <button class="close-chatbot-btn" id="closeChatbotBtn"><i class="material-icons">close</i></button>
+        </div>
+        <div id="chatbotMessages" class="chatbot-messages d-flex flex-column gap-sm">
+            <!-- Chat messages will be injected here -->
+            <div class="chat-message ai-message">
+                <p>Hello! I'm your Bharosa AI Assistant. How can I help you improve your score today?</p>
+            </div>
+        </div>
+        <div class="chatbot-input-group d-flex gap-sm">
+            <input type="text" id="chatbotInput" placeholder="Ask me about your score or finances..." class="flex-grow-1">
+            <button id="chatbotSendBtn" class="btn btn-primary btn-small">Send</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/data.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/product.js"></script>
+    <script type="module" src="js/history.js"></script>
+    <script type="module" src="js/help.js"></script>
+    <script type="module">
+        import { getFromLocalStorage, showToast, logoutUser } from './js/utils.js';
+        import { initSignupPage, initKycPage } from './js/auth.js';
+        import { initDataLinkingPage } from './js/data.js';
+        import { initDashboard, initChatbot } from './js/dashboard.js'; // Import initChatbot
+        import { initProductPage } from './js/product.js';
+        import { initHistoryPage } from './js/history.js';
+        import { initHelpPage } from './js/help.js';
+
+        const VIEWS_CONFIG = {
+            '#landing': { id: 'landing-view', fragment: null, init: null, title: 'Bharosa Score', showNavbar: false, showChatbot: false },
+            '#signup': { id: 'signup-view', fragment: 'components/signup.html', init: initSignupPage, title: 'Signup & OTP', showNavbar: false, showChatbot: false },
+            '#kyc': { id: 'kyc-view', fragment: 'components/kyc.html', init: initKycPage, title: 'KYC Lite', showNavbar: false, showChatbot: false },
+            '#data': { id: 'data-view', fragment: 'components/data.html', init: initDataLinkingPage, title: 'Data Linking', showNavbar: false, showChatbot: false },
+            '#dashboard': { id: 'dashboard-view', fragment: 'components/dashboard.html', init: initDashboard, title: 'Dashboard', showNavbar: true, showChatbot: true },
+            '#product': { id: 'product-view', fragment: 'components/product.html', init: initProductPage, title: 'Product Details', showNavbar: true, showChatbot: true },
+            '#history': { id: 'history-view', fragment: 'components/history.html', init: initHistoryPage, title: 'History', showNavbar: true, showChatbot: true },
+            '#help': { id: 'help-view', fragment: 'components/help.html', init: initHelpPage, title: 'Help & Support', showNavbar: true, showChatbot: true },
+        };
+
+        let currentActiveBaseHash = '';
+        let lastKnownBaseView = '#landing';
+        let lastQueryParams = {};
+
+        const headerRightSlot = document.getElementById('header-right-slot');
+        const headerLogoLink = document.querySelector('.header-logo-link');
+        const headerLogoText = document.querySelector('.header-logo-text');
+        const landingHeaderTitle = document.getElementById('landing-header-title');
+        const chatbotToggleBtn = document.getElementById('chatbotToggleBtn');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+
+
+        /**
+         * Hides all view sections.
+         */
+        function hideAllViews() {
+            document.querySelectorAll('.view').forEach(view => {
+                view.style.display = 'none';
+                view.classList.remove('active');
+            });
+        }
+
+        /**
+         * Loads an HTML fragment into a target element.
+         * @param {string} fragmentPath - Path to the HTML fragment.
+         * @param {HTMLElement} targetElement - The DOM element to load the fragment into.
+         * @returns {Promise<void>}
+         */
+        async function loadFragment(fragmentPath, targetElement) {
+            if (!fragmentPath) {
+                targetElement.innerHTML = '';
+                return;
+            }
+            try {
+                const response = await fetch(fragmentPath);
+                if (!response.ok) throw new Error(`Failed to load fragment: ${fragmentPath}`);
+                targetElement.innerHTML = await response.text();
+            } catch (error) {
+                console.error(`Error loading fragment ${fragmentPath}:`, error);
+                showToast(`Failed to load content for this page.`, 'error');
+                targetElement.innerHTML = '<p class="text-center text-danger p-xl">Failed to load page content.</p>';
+            }
+        }
+
+        /**
+         * Displays a specific view and initializes its script.
+         * Manages header content (logo text, title, navbar/subtitle).
+         * @param {string} baseViewHash - The base hash of the view to display (e.g., '#dashboard').
+         * @param {object} [params={}] - Optional parameters to pass to the init function.
+         */
+        async function showView(baseViewHash, params = {}) {
+            if (!VIEWS_CONFIG[baseViewHash]) {
+                showToast('View configuration not found.', 'error');
+                console.error(`Attempted to show unknown base view: ${baseViewHash}`);
+                return;
+            }
+
+            hideAllViews();
+            const viewConfig = VIEWS_CONFIG[baseViewHash];
+            const viewElement = document.getElementById(viewConfig.id);
+
+            if (viewElement) {
+                if (viewConfig.fragment) {
+                    await loadFragment(viewConfig.fragment, viewElement);
+                } else if (baseViewHash === '#landing') {
+                    // For landing view, ensure hero section animation can restart
+                    const heroSection = viewElement.querySelector('.hero-section');
+                    if (heroSection) heroSection.classList.add('active');
+                }
+
+                viewElement.style.display = 'flex';
+                setTimeout(() => viewElement.classList.add('active'), 50);
+
+                currentActiveBaseHash = baseViewHash;
+                lastKnownBaseView = baseViewHash;
+
+                updateHeader(baseViewHash);
+                updateChatbotVisibility(baseViewHash); // Update chatbot visibility based on view
+
+                if (viewConfig.init) {
+                    viewConfig.init(params);
+                }
+            } else {
+                showToast(`Error: View element for ${baseViewHash} not found.`, 'error');
+            }
+        }
+
+        /**
+         * Updates the header's content based on the current view.
+         * This includes showing/hiding the navbar, updating titles.
+         * @param {string} baseViewHash - The base hash of the current view.
+         */
+        async function updateHeader(baseViewHash) {
+            const userId = getFromLocalStorage('user_id');
+            const isLoggedIn = !!userId;
+            const viewConfig = VIEWS_CONFIG[baseViewHash];
+
+            // Reset header elements visibility
+            if (landingHeaderTitle) landingHeaderTitle.style.display = 'none';
+            if (headerLogoText) headerLogoText.style.display = 'block';
+            headerRightSlot.innerHTML = '';
+
+            // Configure header elements based on the current base view
+            if (baseViewHash === '#landing') {
+                if (landingHeaderTitle) landingHeaderTitle.style.display = 'block';
+                if (headerLogoText) headerLogoText.style.display = 'none';
+            } else {
+                if (viewConfig.showNavbar && isLoggedIn) {
+                    if (!headerRightSlot.querySelector('.navbar')) {
+                        try {
+                            const response = await fetch('components/_navbar.html');
+                            if (!response.ok) throw new Error('Failed to load navbar.');
+                            headerRightSlot.innerHTML = await response.text();
+                            const logoutBtn = document.getElementById('logoutBtn');
+                            if (logoutBtn) {
+                                logoutBtn.addEventListener('click', logoutUser);
+                            }
+                        } catch (error) {
+                            console.error("Error loading navbar:", error);
+                            showToast('Failed to load navigation.', 'error');
+                            headerRightSlot.innerHTML = '';
+                        }
+                    }
+                    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').split('?')[0] === baseViewHash) {
+                            link.classList.add('active');
+                        }
+                    });
+                } else {
+                    headerRightSlot.innerHTML = `<h2 class="header-subtitle">${viewConfig.title}</h2>`;
+                }
+            }
+
+            if (headerLogoLink) {
+                headerLogoLink.href = isLoggedIn ? '#dashboard' : '#landing';
+            }
+        }
+
+        /**
+         * Manages the visibility of the chatbot button and container.
+         * @param {string} baseViewHash - The base hash of the current view.
+         */
+        function updateChatbotVisibility(baseViewHash) {
+            const userId = getFromLocalStorage('user_id');
+            const viewConfig = VIEWS_CONFIG[baseViewHash];
+
+            if (userId && viewConfig.showChatbot) {
+                chatbotToggleBtn.style.display = 'flex'; // Show the toggle button
+                // Chatbot container visibility is managed by its own initChatbot() function
+                // but if we navigate away and come back, it should initially be closed
+                if (chatbotContainer.style.display !== 'none') {
+                    chatbotContainer.style.display = 'none';
+                }
+            } else {
+                chatbotToggleBtn.style.display = 'none'; // Hide the toggle button
+                chatbotContainer.style.display = 'none'; // Ensure container is also hidden
+            }
+        }
+
+
+        /**
+         * Navigates to a new view or scrolls to an anchor.
+         * This function should be used for all internal navigation.
+         * @param {string} path - The full path including hash and optional anchor/query (e.g., '#dashboard', '#landing#features-section', '#product?type=nano-loan').
+         * @param {object} [params={}] - Optional parameters, primarily for query strings.
+         */
+        window.navigateTo = (path, params = {}) => {
+            const userId = getFromLocalStorage('user_id');
+            const baseHashFromPath = path.split('?')[0].split('#')[0] || '#landing';
+            const isProtected = ['#dashboard', '#kyc', '#data', '#product', '#history', '#help'].includes(baseHashFromPath);
+
+            if (isProtected && !userId) {
+                showToast('Please sign up or log in first.', 'error');
+                if (window.location.hash.split('?')[0] !== '#signup') {
+                    history.pushState(null, '', '#signup');
+                    handleHashChange();
+                }
+                return;
+            }
+
+            let newUrl = path;
+            const queryString = new URLSearchParams(params).toString();
+            if (queryString) {
+                newUrl += (path.includes('?') ? '&' : '?') + queryString;
+            }
+
+            if (window.location.hash !== newUrl) {
+                 history.pushState(null, '', newUrl);
+            }
+            handleHashChange();
+        };
+
+        /**
+         * Handles changes to the URL hash, acting as a simple router.
+         * It parses the hash for the base view, internal anchor, and query parameters.
+         */
+        function handleHashChange() {
+            const fullHash = window.location.hash;
+            let baseHashPart = fullHash.split('?')[0];
+            let queryParams = {};
+
+            // Extract query parameters from the hash part, if present
+            const hashQueryIndex = fullHash.indexOf('?');
+            if (hashQueryIndex !== -1) {
+                const hashQueryString = fullHash.substring(hashQueryIndex + 1);
+                new URLSearchParams(hashQueryString).forEach((value, key) => {
+                    queryParams[key] = value;
+                });
+            }
+
+            let baseViewToActivate = '';
+            let anchorToScroll = '';
+
+            // Determine if baseHashPart is a base view or an internal anchor
+            if (VIEWS_CONFIG[baseHashPart]) {
+                baseViewToActivate = baseHashPart;
+            } else if (baseHashPart.startsWith('#') && baseHashPart.length > 1) {
+                // If it's a direct anchor like #features-section, try to infer the base view
+                // For direct anchor navigation within the landing page, ensure the landing view is active.
+                // For other views, if an anchor is specified, it should be within the already loaded view.
+                const potentialBaseView = VIEWS_CONFIG[lastKnownBaseView] ? lastKnownBaseView : '#landing';
+                baseViewToActivate = potentialBaseView;
+                anchorToScroll = baseHashPart.substring(1);
+            } else {
+                baseViewToActivate = '#landing';
+            }
+
+            const isBaseViewChanging = baseViewToActivate !== currentActiveBaseHash;
+            const isInitialLoad = !currentActiveBaseHash;
+            const hasQueryParamsChanged = JSON.stringify(queryParams) !== JSON.stringify(lastQueryParams);
+
+            if (isBaseViewChanging || isInitialLoad || hasQueryParamsChanged) {
+                showView(baseViewToActivate, queryParams).then(() => {
+                    if (anchorToScroll) {
+                        const targetElement = document.getElementById(anchorToScroll);
+                        if (targetElement) {
+                            setTimeout(() => targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+                        }
+                    }
+                });
+            } else if (anchorToScroll) {
+                const targetElement = document.getElementById(anchorToScroll);
+                if (targetElement) {
+                    setTimeout(() => targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                }
+            }
+            lastQueryParams = queryParams;
+        }
+
+        window.addEventListener('hashchange', handleHashChange);
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const checkScoreBtn = document.getElementById('checkScoreBtn');
+            if (checkScoreBtn) {
+                checkScoreBtn.addEventListener('click', () => {
+                    showToast('Redirecting to signup...', 'info');
+                    setTimeout(() => window.navigateTo('#signup'), 500);
+                });
+            }
+
+            // Initialize chatbot once at DOMContentLoaded
+            initChatbot();
+
+            if (!window.location.hash) {
+                const userId = getFromLocalStorage('user_id');
+                if (userId) {
+                    window.navigateTo('#dashboard');
+                } else {
+                    window.navigateTo('#landing');
+                }
+            } else {
+                handleHashChange();
+            }
+        });
+    </script>
+</body>
+</html>

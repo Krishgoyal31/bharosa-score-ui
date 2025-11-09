@@ -1,0 +1,28 @@
+<section class="card score-history-card p-xl">
+    <h2 class="mb-lg">Score History</h2>
+    <div class="chart-container">
+        <canvas id="scoreHistoryChart" width="400" height="200"></canvas>
+    </div>
+</section>
+
+<section class="card transaction-history-card mt-lg p-xl">
+    <h2 class="mb-lg">Recent Transactions</h2>
+    <div class="transaction-table-container">
+        <table class="transaction-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody id="transactionsTableBody">
+                <!-- Transactions will be injected here by JS -->
+                <tr>
+                    <td colspan="4" class="text-center">No transactions found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

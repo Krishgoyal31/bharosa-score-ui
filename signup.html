@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Bharosa Score</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <!-- Header is now defined in index.html and dynamically managed -->
+    <!-- Removed redundant header content from signup.html -->
+    <main class="container d-flex flex-column align-center justify-center p-md">
+        <div class="card auth-card">
+            <h2>Signup & OTP</h2>
+            <div id="phone-input-section">
+                <p class="text-center">Enter your phone number to get started.</p>
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="e.g., +91 9876543210" required>
+                </div>
+                <button id="sendOtpBtn" class="btn btn-primary btn-full-width mt-md">Send OTP</button>
+            </div>
+
+            <div id="otp-input-section" style="display: none;">
+                <p class="text-center">Enter the 4-digit OTP sent to <span id="displayed-phone" class="text-bold"></span>.</p>
+                <div class="input-group">
+                    <label for="otp">OTP</label>
+                    <input type="text" id="otp" pattern="\d{4}" maxlength="4" placeholder="••••" required>
+                </div>
+                <button id="verifyOtpBtn" class="btn btn-primary btn-full-width mt-md">Verify OTP</button>
+                <button id="resendOtpBtn" class="btn btn-secondary btn-full-width mt-sm">Resend OTP</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script imports are handled by index.html now -->
+    <!-- initSignupPage is called via the SPA router -->
+</body>
+</html>
